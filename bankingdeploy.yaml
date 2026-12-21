@@ -16,7 +16,8 @@ spec:
     spec:
       containers:
       - name: banking-app-container
-        image: loksaieta/bankingwebapp
+        image: jobykuruvila/bankingwebapp1:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 8082
 ---
