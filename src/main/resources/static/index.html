@@ -2,916 +2,711 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CBS | Customer Banking Services</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #f5f8fc;
-            color: #172b4d;
-        }
-
-        :root {
-            --primary: #0755c9;
-            --dark: #071b3a;
-            --light: #eaf2ff;
-            --white: #ffffff;
-            --text: #65748b;
-        }
-
-        /* NAVBAR */
-
-        header {
-            background: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px #0000000c;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .logo span {
-            color: var(--dark);
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #34445c;
-            margin: 0 13px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        .nav-btn, .primary-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* HERO SECTION */
-
-        .hero {
-            min-height: 580px;
-            padding: 90px 7%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            background: linear-gradient(120deg, #eaf2ff, #ffffff);
-        }
-
-        .hero-content {
-            max-width: 560px;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #dceaff;
-            color: var(--primary);
-            padding: 9px 15px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            line-height: 1.15;
-            margin-bottom: 20px;
-            color: var(--dark);
-        }
-
-        .hero h1 span {
-            color: var(--primary);
-        }
-
-        .hero p {
-            color: var(--text);
-            font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 30px;
-        }
-
-        .hero-image {
-            width: 46%;
-            max-width: 520px;
-            border-radius: 25px;
-            box-shadow: 0 20px 50px #173b6a20;
-        }
-
-        /* STATISTICS */
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            background: white;
-            padding: 35px 7%;
-            gap: 20px;
-            text-align: center;
-        }
-
-        .stat h2 {
-            color: var(--primary);
-            font-size: 32px;
-        }
-
-        .stat p {
-            color: var(--text);
-            margin-top: 7px;
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 85px 7%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-title h2 {
-            font-size: 36px;
-            color: var(--dark);
-            margin-bottom: 12px;
-        }
-
-        .section-title p {
-            color: var(--text);
-        }
-
-        /* SERVICES */
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .service-card {
-            background: white;
-            padding: 35px 25px;
-            border-radius: 15px;
-            box-shadow: 0 8px 30px #102b5010;
-            transition: 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-9px);
-            box-shadow: 0 15px 35px #102b5020;
-        }
-
-        .service-icon {
-            font-size: 40px;
-            margin-bottom: 20px;
-        }
-
-        .service-card h3 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .service-card p {
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        /* DASHBOARD */
-
-        .dashboard {
-            background: var(--dark);
-            color: white;
-            border-radius: 22px;
-            padding: 40px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 35px;
-            align-items: center;
-        }
-
-        .balance-card {
-            background: linear-gradient(135deg, #1769e0, #073b9c);
-            padding: 35px;
-            border-radius: 18px;
-        }
-
-        .balance-card h2 {
-            font-size: 36px;
-            margin: 18px 0;
-        }
-
-        .balance-card p {
-            color: #d9e7ff;
-        }
-
-        .transaction {
-            display: flex;
-            justify-content: space-between;
-            padding: 16px 0;
-            border-bottom: 1px solid #ffffff25;
-        }
-
-        .credit {
-            color: #62e6a1;
-        }
-
-        .debit {
-            color: #ff9c9c;
-        }
-
-        /* EMI CALCULATOR */
-
-        .calculator {
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            max-width: 650px;
-            margin: auto;
-            box-shadow: 0 10px 35px #00000010;
-        }
-
-        .calculator label {
-            display: block;
-            margin: 20px 0 8px;
-            font-weight: 600;
-        }
-
-        .calculator input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccd5e2;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        .emi-result {
-            background: var(--light);
-            padding: 22px;
-            border-radius: 12px;
-            margin-top: 25px;
-            text-align: center;
-        }
-
-        .emi-result h2 {
-            color: var(--primary);
-            margin-top: 10px;
-        }
-
-        /* WHY CHOOSE US */
-
-        .why {
-            background: var(--light);
-        }
-
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            text-align: center;
-        }
-
-        .why-card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-        }
-
-        .why-card h3 {
-            margin: 15px 0;
-        }
-
-        .why-card p {
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        /* TESTIMONIALS */
-
-        .testimonial {
-            background: white;
-            max-width: 750px;
-            margin: auto;
-            text-align: center;
-            padding: 40px;
-            border-radius: 18px;
-            box-shadow: 0 10px 30px #00000010;
-        }
-
-        .testimonial p {
-            color: var(--text);
-            font-size: 17px;
-            line-height: 1.8;
-        }
-
-        .testimonial h3 {
-            margin-top: 20px;
-        }
-
-        /* NEWSLETTER */
-
-        .newsletter {
-            background: linear-gradient(120deg, #0755c9, #071b3a);
-            color: white;
-            text-align: center;
-            border-radius: 20px;
-            padding: 55px 25px;
-        }
-
-        .newsletter p {
-            margin: 15px 0 25px;
-            color: #dce8ff;
-        }
-
-        .newsletter input {
-            padding: 14px;
-            width: 280px;
-            max-width: 100%;
-            border: none;
-            border-radius: 7px;
-            margin: 5px;
-        }
-
-        .newsletter button {
-            padding: 14px 22px;
-            background: #ffffff;
-            color: var(--primary);
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #06152e;
-            color: white;
-            padding: 45px 7% 20px;
-            text-align: center;
-        }
-
-        footer p {
-            color: #aebbd0;
-            margin: 12px 0;
-        }
-
-        footer a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-        }
-
-        .copyright {
-            border-top: 1px solid #ffffff20;
-            padding-top: 20px;
-            margin-top: 25px;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media(max-width: 900px) {
-            header {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .hero-image {
-                width: 90%;
-            }
-
-            .hero h1 {
-                font-size: 42px;
-            }
-
-            .services, .why-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
-
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media(max-width: 550px) {
-            .services, .why-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 35px;
-            }
-
-            .section-title h2 {
-                font-size: 28px;
-            }
-
-            .dashboard {
-                padding: 20px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Digital Banking</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080d19;
+  --panel: #111a2b;
+  --panel2: #162238;
+  --text: #f4f7ff;
+  --muted: #8b9bb5;
+  --cyan: #55e6d0;
+  --purple: #9d8cff;
+  --line: rgba(255,255,255,.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 550px;
+  height: 550px;
+  background: #276b8b;
+  filter: blur(180px);
+  opacity: .15;
+  top: -250px;
+  right: -150px;
+  z-index: -1;
+}
+
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 245px;
+  padding: 30px 20px;
+  border-right: 1px solid var(--line);
+  background: rgba(10,17,30,.85);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: 'Space Grotesk';
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 48px 10px;
+}
+
+.logo span { color: var(--cyan); }
+
+.nav-label {
+  color: #63738e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 20px 12px 12px;
+}
+
+.nav-item {
+  padding: 13px 14px;
+  border-radius: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 14px;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--cyan);
+  background: rgba(85,230,208,.10);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.sidebar-bottom p { font-size: 12px; color: var(--muted); }
+.sidebar-bottom strong { display: block; margin-top: 6px; font-size: 14px; }
+
+.main { flex: 1; padding: 32px 4%; max-width: 1600px; margin: auto; width: 100%; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  gap: 15px;
+}
+
+.greeting h1 {
+  font-family: 'Space Grotesk';
+  font-size: 27px;
+}
+
+.greeting p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+
+.profile-area { display: flex; align-items: center; gap: 18px; }
+
+.icon-btn {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#55e6d0,#7771ff);
+  display: grid; place-items: center;
+  color: #09131e;
+  font-weight: 700;
+}
+
+.grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+
+.balance-card {
+  background: linear-gradient(120deg,#173d4a,#172844 60%,#302653);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 22px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+}
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+  width: 300px; height: 300px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  right: -100px; top: -120px;
+  box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+              0 0 0 70px rgba(255,255,255,.02);
+}
+
+.card-top { display: flex; justify-content: space-between; position: relative; z-index: 1; }
+
+.eyebrow { color: #b4c8d8; font-size: 13px; }
+
+.balance {
+  font-family: 'Space Grotesk';
+  font-size: clamp(32px,4vw,46px);
+  margin: 15px 0 24px;
+  letter-spacing: -2px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-bottom {
+  display: flex; justify-content: space-between;
+  align-items: end; position: relative; z-index: 1;
+}
+
+.card-number { font-size: 13px; color: #bdcbd9; letter-spacing: 2px; }
+
+.card-brand { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+
+.balance-actions { display: flex; gap: 10px; }
+
+.btn {
+  border: none; padding: 12px 18px; border-radius: 10px;
+  font-weight: 700; cursor: pointer; transition: .2s;
+  font-family: inherit;
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--cyan); color: #071a20; }
+.btn-secondary { background: rgba(255,255,255,.13); color: white; border: 1px solid rgba(255,255,255,.15); }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-icon {
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  display: grid; place-items: center;
+  font-size: 18px;
+  margin-bottom: 22px;
+}
+
+.green { background: rgba(85,230,208,.13); color: var(--cyan); }
+.purple { background: rgba(157,140,255,.15); color: var(--purple); }
+
+.stat-card p { color: var(--muted); font-size: 12px; }
+.stat-card h2 { font-family: 'Space Grotesk'; font-size: 23px; margin: 7px 0; }
+.positive { color: var(--cyan); font-size: 11px; }
+
+.section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 22px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-header h2 { font-family: 'Space Grotesk'; font-size: 18px; }
+.section-header span { color: var(--muted); font-size: 12px; }
+
+.chart-wrap { height: 190px; position: relative; }
+canvas { width: 100%; height: 100%; }
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.action {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s;
+  color: white;
+  font-family: inherit;
+}
+
+.action:hover { border-color: var(--cyan); transform: translateY(-4px); }
+
+.action-icon { font-size: 23px; margin-bottom: 9px; }
+.action p { font-size: 12px; color: var(--muted); }
+
+.transaction {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 13px;
+}
+
+.transaction:last-child { border-bottom: none; }
+
+.tx-icon {
+  width: 42px; height: 42px;
+  background: var(--panel2);
+  border-radius: 13px;
+  display: grid; place-items: center;
+  font-size: 18px;
+}
+
+.tx-info { flex: 1; }
+.tx-info strong { font-size: 13px; display: block; }
+.tx-info small { font-size: 11px; color: var(--muted); display: block; margin-top: 4px; }
+
+.amount { font-weight: 700; font-size: 13px; }
+.credit { color: var(--cyan); }
+.debit { color: #ff8e9c; }
+
+.lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.search {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  color: white;
+  border-radius: 9px;
+  outline: none;
+  width: 150px;
+}
+
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal {
+  background: #142138;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal h2 { font-family: 'Space Grotesk'; margin-bottom: 20px; }
+
+.field { margin-bottom: 16px; }
+.field label { color: var(--muted); font-size: 12px; display: block; margin-bottom: 8px; }
+.field input {
+  width: 100%; padding: 13px;
+  background: #0c1627; border: 1px solid var(--line);
+  color: white; border-radius: 10px; outline: none;
+}
+.field input:focus { border-color: var(--cyan); }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+.modal-actions button { flex: 1; }
+
+.toast {
+  position: fixed; bottom: 25px; right: 25px;
+  background: #163b3a; color: var(--cyan);
+  border: 1px solid rgba(85,230,208,.3);
+  padding: 14px 20px; border-radius: 12px;
+  opacity: 0; transform: translateY(20px);
+  transition: .3s; pointer-events: none; z-index: 20;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer { text-align: center; color: #53627a; font-size: 11px; padding: 30px 0; }
+
+@media(max-width:950px) {
+  .sidebar { width: 75px; padding: 25px 10px; }
+  .logo { font-size: 17px; margin-left: 4px; }
+  .nav-item { font-size: 0; text-align: center; }
+  .nav-item::first-letter { font-size: 18px; }
+  .nav-label, .sidebar-bottom { display: none; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:650px) {
+  .sidebar { display: none; }
+  .main { padding: 22px 16px; }
+  .greeting h1 { font-size: 21px; }
+  .greeting p { font-size: 11px; }
+  .profile-area { gap: 8px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat-card { padding: 15px; }
+  .stat-card h2 { font-size: 18px; }
+  .balance-card { padding: 22px; }
+  .balance-actions { flex-direction: column; }
+  .lower-grid { grid-template-columns: 1fr; }
+  .quick-actions { grid-template-columns: repeat(2,1fr); }
+  .section { padding: 18px; }
+  .search { width: 115px; }
+}
+</style>
 </head>
 
 <body>
+<div class="app">
 
-<!-- NAVIGATION -->
+<aside class="sidebar">
+  <div class="logo">NEX<span>ORA</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <div class="nav-item active">◈ &nbsp; Overview</div>
+  <div class="nav-item">↗ &nbsp; Transactions</div>
+  <div class="nav-item">▣ &nbsp; My Cards</div>
+  <div class="nav-item">⇄ &nbsp; Transfers</div>
+  <div class="nav-label">PREFERENCES</div>
+  <div class="nav-item">⚙ &nbsp; Settings</div>
+  <div class="nav-item">◉ &nbsp; Security</div>
+  <div class="sidebar-bottom">
+    <p>YOUR ACCOUNT</p>
+    <strong>Premium Member ✦</strong>
+  </div>
+</aside>
 
-<header>
-    <div class="logo">CBS<span>.</span></div>
+<main class="main">
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="about.html">About</a>
-        <a href="#services">Services</a>
-        <a href="team.html">Team</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-
-    <a href="#dashboard" class="nav-btn">Explore Banking</a>
+<header class="topbar">
+  <div class="greeting">
+    <h1>Good evening, Alex <span>✦</span></h1>
+    <p>Here's what's happening with your money today.</p>
+  </div>
+  <div class="profile-area">
+    <button class="icon-btn" onclick="notify('You are all caught up!')">♧</button>
+    <div class="avatar">A</div>
+  </div>
 </header>
 
-
-<!-- HERO SECTION -->
-
-<div class="hero" id="home">
-
-    <div class="hero-content">
-
-        <span class="tag">SMART BANKING. BETTER FUTURE.</span>
-
-        <h1>
-            Banking Made
-            <span>Simple & Secure.</span>
-        </h1>
-
-        <p>
-            Welcome to Customer Banking Services.
-            Experience smarter financial solutions,
-            easy banking services and a better way
-            to manage your money.
-        </p>
-
-        <a href="#services" class="primary-btn">
-            Explore Services →
-        </a>
-
+<div class="grid">
+  <section class="balance-card">
+    <div class="card-top">
+      <div>
+        <p class="eyebrow">TOTAL AVAILABLE BALANCE</p>
+        <div class="balance" id="balance">₹ 8,45,290.00</div>
+      </div>
+      <span style="font-size:25px">◈</span>
     </div>
+    <div class="card-bottom">
+      <div>
+        <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4829</div>
+        <p class="eyebrow" style="margin-top:8px">ALEX MORGAN</p>
+      </div>
+      <div class="card-brand">NEXORA</div>
+    </div>
+  </section>
 
-    <img
-        class="hero-image"
-        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"
-        alt="Digital banking and payment"
-    >
+  <div class="stats">
+    <div class="stat-card">
+      <div>
+        <div class="stat-icon green">↙</div>
+        <p>Total income</p>
+        <h2>₹1,24,500</h2>
+      </div>
+      <span class="positive">↑ 12.8% this month</span>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="stat-icon purple">↗</div>
+        <p>Total expenses</p>
+        <h2>₹42,850</h2>
+      </div>
+      <span class="positive">↓ 4.2% this month</span>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Financial overview</h2>
+    <span>Last 7 months &nbsp;⌄</span>
+  </div>
+  <div class="chart-wrap">
+    <canvas id="chart"></canvas>
+  </div>
+</section>
+
+<div class="lower-grid">
+
+<section class="section">
+  <div class="section-header">
+    <h2>Quick actions</h2>
+    <span>Explore</span>
+  </div>
+  <div class="quick-actions">
+    <button class="action" onclick="openTransfer()">
+      <div class="action-icon">⇄</div><p>Transfer</p>
+    </button>
+    <button class="action" onclick="notify('Bill payment demo opened')">
+      <div class="action-icon">▤</div><p>Pay bills</p>
+    </button>
+    <button class="action" onclick="notify('Card controls demo opened')">
+      <div class="action-icon">▣</div><p>My cards</p>
+    </button>
+    <button class="action" onclick="notify('Statement download is a demo feature')">
+      <div class="action-icon">↓</div><p>Statement</p>
+    </button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>My cards</h2>
+    <span>Manage cards →</span>
+  </div>
+  <div style="background:linear-gradient(120deg,#29265a,#176c77);border-radius:15px;padding:22px;min-height:145px;position:relative;overflow:hidden">
+    <div style="display:flex;justify-content:space-between;font-size:13px">
+      <strong>NEXORA ELITE</strong><span>◈</span>
+    </div>
+    <div style="font-size:20px;letter-spacing:3px;margin:30px 0 15px">••••  ••••  ••••  4829</div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#c9dce4">
+      <span>ALEX MORGAN</span><span>VISA</span>
+    </div>
+  </div>
+</section>
 
 </div>
 
+<section class="section">
+  <div class="section-header">
+    <h2>Recent transactions</h2>
+    <input class="search" id="search" placeholder="Search..." oninput="filterTransactions()">
+  </div>
 
-<!-- STATISTICS -->
-
-<div class="stats">
-
-    <div class="stat">
-        <h2>50K+</h2>
-        <p>Happy Customers</p>
+  <div id="transactions">
+    <div class="transaction">
+      <div class="tx-icon">🛍️</div>
+      <div class="tx-info"><strong>Amazon Shopping</strong><small>Today · 10:42 AM</small></div>
+      <div class="amount debit">− ₹2,499</div>
     </div>
-
-    <div class="stat">
-        <h2>120+</h2>
-        <p>Banking Experts</p>
+    <div class="transaction">
+      <div class="tx-icon">💼</div>
+      <div class="tx-info"><strong>Monthly Salary</strong><small>Today · 09:15 AM</small></div>
+      <div class="amount credit">+ ₹85,000</div>
     </div>
-
-    <div class="stat">
-        <h2>25+</h2>
-        <p>Banking Services</p>
+    <div class="transaction">
+      <div class="tx-icon">🍔</div>
+      <div class="tx-info"><strong>Food & Dining</strong><small>Yesterday · 08:30 PM</small></div>
+      <div class="amount debit">− ₹650</div>
     </div>
-
-    <div class="stat">
-        <h2>24/7</h2>
-        <p>Customer Support</p>
+    <div class="transaction">
+      <div class="tx-icon">🎬</div>
+      <div class="tx-info"><strong>Entertainment</strong><small>Yesterday · 05:20 PM</small></div>
+      <div class="amount debit">− ₹499</div>
     </div>
+    <div class="transaction">
+      <div class="tx-icon">↗</div>
+      <div class="tx-info"><strong>Freelance Payment</strong><small>22 Dec · 11:10 AM</small></div>
+      <div class="amount credit">+ ₹12,500</div>
+    </div>
+  </div>
+</section>
 
+<footer>© 2026 NEXORA FINANCIAL · YOUR MONEY. YOUR FUTURE.</footer>
+
+</main>
 </div>
 
-
-<!-- SERVICES -->
-
-<section id="services">
-
-    <div class="section-title">
-        <h2>Our Banking Services</h2>
-        <p>Everything you need to manage your financial life.</p>
+<div class="modal-bg" id="transferModal">
+  <div class="modal">
+    <h2>Send money ↗</h2>
+    <div class="field">
+      <label>Recipient name</label>
+      <input id="recipient" placeholder="Enter recipient name">
     </div>
-
-    <div class="services">
-
-        <div class="service-card">
-            <div class="service-icon">🏦</div>
-            <h3>Savings Account</h3>
-            <p>
-                Save your money and build your financial
-                future with convenient savings solutions.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">💳</div>
-            <h3>Cards & Payments</h3>
-            <p>
-                Experience convenient digital payments,
-                debit cards and credit card services.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">🏠</div>
-            <h3>Home Loans</h3>
-            <p>
-                Explore home financing solutions
-                designed to help you own your dream home.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">📈</div>
-            <h3>Investment</h3>
-            <p>
-                Discover investment and wealth management
-                solutions for your financial goals.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">💼</div>
-            <h3>Business Banking</h3>
-            <p>
-                Banking solutions designed to support
-                businesses and entrepreneurs.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">🔒</div>
-            <h3>Secure Banking</h3>
-            <p>
-                Learn about secure banking practices
-                and ways to protect your financial information.
-            </p>
-        </div>
-
+    <div class="field">
+      <label>Account number</label>
+      <input id="account" placeholder="Enter account number">
     </div>
-
-</section>
-
-
-<!-- BANKING DASHBOARD -->
-
-<section id="dashboard">
-
-    <div class="section-title">
-        <h2>Your Banking Dashboard</h2>
-        <p>A sample preview of a modern banking dashboard.</p>
+    <div class="field">
+      <label>Amount (₹)</label>
+      <input id="amountInput" type="number" min="1" placeholder="Enter amount">
     </div>
-
-    <div class="dashboard">
-
-        <div class="balance-card">
-
-            <p>Sample Account Balance</p>
-
-            <h2>₹2,45,800.00</h2>
-
-            <p>Account Holder: John Smith</p>
-            <p>Account Number: XXXX XXXX 4582</p>
-
-            <br>
-
-            <a href="#services" class="nav-btn">
-                Explore More
-            </a>
-
-        </div>
-
-        <div>
-
-            <h2>Recent Transactions</h2>
-
-            <div class="transaction">
-                <span>Salary Credit</span>
-                <strong class="credit">+ ₹50,000</strong>
-            </div>
-
-            <div class="transaction">
-                <span>Electricity Bill</span>
-                <strong class="debit">- ₹2,500</strong>
-            </div>
-
-            <div class="transaction">
-                <span>Online Shopping</span>
-                <strong class="debit">- ₹4,200</strong>
-            </div>
-
-            <div class="transaction">
-                <span>Interest Credit</span>
-                <strong class="credit">+ ₹850</strong>
-            </div>
-
-        </div>
-
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeTransfer()">Cancel</button>
+      <button class="btn btn-primary" onclick="sendMoney()">Continue</button>
     </div>
+    <p style="font-size:10px;color:#8191a8;margin-top:16px">Demo interface only. No real money will be transferred.</p>
+  </div>
+</div>
 
-</section>
-
-
-<!-- EMI CALCULATOR -->
-
-<section>
-
-    <div class="section-title">
-        <h2>Loan EMI Calculator</h2>
-        <p>Calculate an estimated monthly loan payment.</p>
-    </div>
-
-    <div class="calculator">
-
-        <label for="amount">Loan Amount (₹)</label>
-        <input type="number" id="amount" value="1000000" min="1">
-
-        <label for="rate">Annual Interest Rate (%)</label>
-        <input type="number" id="rate" value="8.5" min="0" step="0.1">
-
-        <label for="years">Loan Duration (Years)</label>
-        <input type="number" id="years" value="10" min="1">
-
-        <button class="primary-btn" onclick="calculateEMI()">
-            Calculate EMI
-        </button>
-
-        <div class="emi-result">
-            <p>Estimated Monthly EMI</p>
-            <h2 id="emi">₹12,398</h2>
-            <p id="total">Total repayment: ₹14,87,760</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- WHY CHOOSE US -->
-
-<section class="why">
-
-    <div class="section-title">
-        <h2>Why Choose CBS?</h2>
-        <p>Banking designed around your needs.</p>
-    </div>
-
-    <div class="why-grid">
-
-        <div class="why-card">
-            <div class="service-icon">🛡️</div>
-            <h3>Security First</h3>
-            <p>
-                We believe in protecting customer information
-                through responsible banking practices.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <div class="service-icon">⚡</div>
-            <h3>Fast Services</h3>
-            <p>
-                Discover convenient banking solutions
-                that make everyday transactions easier.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <div class="service-icon">🤝</div>
-            <h3>Customer Support</h3>
-            <p>
-                Our focus is to provide helpful support
-                and a better customer experience.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- CUSTOMER TESTIMONIAL -->
-
-<section>
-
-    <div class="section-title">
-        <h2>What Our Customers Say</h2>
-        <p>Customer experiences matter to us.</p>
-    </div>
-
-    <div class="testimonial">
-
-        <p>
-            "The banking experience is simple and convenient.
-            I love having different financial services
-            available in one place."
-        </p>
-
-        <h3>— Alex Johnson</h3>
-        <span>Customer</span>
-
-    </div>
-
-</section>
-
-
-<!-- NEWSLETTER -->
-
-<section>
-
-    <div class="newsletter">
-
-        <h2>Stay Updated With CBS</h2>
-
-        <p>
-            Subscribe to receive banking news,
-            financial tips and service updates.
-        </p>
-
-        <form onsubmit="subscribe(event)">
-
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email address"
-                required
-            >
-
-            <button type="submit">
-                Subscribe
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="logo">CBS.</div>
-
-    <p>Customer Banking Services</p>
-
-    <p>Smart Banking. Better Future.</p>
-
-    <div>
-        <a href="#home">Home</a>
-        <a href="about.html">About</a>
-        <a href="#services">Services</a>
-        <a href="contact.html">Contact</a>
-    </div>
-
-    <div class="copyright">
-        <p>© 2026 CBS. All Rights Reserved.</p>
-        <p>Educational demonstration website.</p>
-    </div>
-
-</footer>
-
-
-<!-- JAVASCRIPT -->
+<div class="toast" id="toast"></div>
 
 <script>
+let balance = 845290;
+let hidden = false;
 
-    // LOAN EMI CALCULATOR
+function notify(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
 
-    function calculateEMI() {
+function openTransfer() {
+  document.getElementById('transferModal').style.display = 'flex';
+}
 
-        const principal = Number(
-            document.getElementById("amount").value
-        );
+function closeTransfer() {
+  document.getElementById('transferModal').style.display = 'none';
+}
 
-        const annualRate = Number(
-            document.getElementById("rate").value
-        );
+function sendMoney() {
+  const name = document.getElementById('recipient').value.trim();
+  const account = document.getElementById('account').value.trim();
+  const amount = Number(document.getElementById('amountInput').value);
 
-        const years = Number(
-            document.getElementById("years").value
-        );
+  if (!name || !account || !Number.isFinite(amount) || amount <= 0) {
+    notify('Please enter valid transfer details.');
+    return;
+  }
 
-        if (
-            !Number.isFinite(principal) ||
-            !Number.isFinite(annualRate) ||
-            !Number.isFinite(years) ||
-            principal <= 0 ||
-            annualRate < 0 ||
-            years <= 0
-        ) {
-            alert("Please enter valid loan details.");
-            return;
-        }
+  if (amount > balance) {
+    notify('Insufficient demo balance.');
+    return;
+  }
 
-        const monthlyRate = annualRate / 12 / 100;
-        const months = years * 12;
+  balance -= amount;
+  document.getElementById('balance').textContent =
+    '₹ ' + balance.toLocaleString('en-IN', {minimumFractionDigits:2});
 
-        let emi;
+  const row = document.createElement('div');
+  row.className = 'transaction';
+  row.innerHTML = `
+    <div class="tx-icon">↗</div>
+    <div class="tx-info"><strong></strong><small>Just now · Demo transfer</small></div>
+    <div class="amount debit"></div>`;
+  row.querySelector('.tx-info strong').textContent = name;
+  row.querySelector('.amount').textContent =
+    '− ₹' + amount.toLocaleString('en-IN');
 
-        if (monthlyRate === 0) {
-            emi = principal / months;
-        } else {
-            const factor = Math.pow(1 + monthlyRate, months);
+  document.getElementById('transactions').prepend(row);
+  closeTransfer();
+  notify('Demo transfer completed successfully!');
+  document.getElementById('recipient').value = '';
+  document.getElementById('account').value = '';
+  document.getElementById('amountInput').value = '';
+}
 
-            emi = principal * monthlyRate * factor / (factor - 1);
-        }
+function filterTransactions() {
+  const query = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('#transactions .transaction').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(query) ? 'flex' : 'none';
+  });
+}
 
-        const totalPayment = emi * months;
+// Draw the spending chart
+function drawChart() {
+  const canvas = document.getElementById('chart');
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
 
-        document.getElementById("emi").innerText =
-            "₹" + emi.toLocaleString("en-IN", {
-                maximumFractionDigits: 2
-            });
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
 
-        document.getElementById("total").innerText =
-            "Total repayment: ₹" +
-            totalPayment.toLocaleString("en-IN", {
-                maximumFractionDigits: 2
-            });
-    }
+  const w = rect.width;
+  const h = rect.height;
+  const values = [60, 95, 70, 125, 90, 150, 115];
+  const labels = ['JUL','AUG','SEP','OCT','NOV','DEC','JAN'];
+  const max = 170;
+  const pad = 12;
+  const usableH = h - 30;
 
+  ctx.font = '10px DM Sans';
+  ctx.fillStyle = '#7888a3';
+  ctx.strokeStyle = 'rgba(255,255,255,.07)';
+  ctx.lineWidth = 1;
 
-    // NEWSLETTER DEMONSTRATION
+  for(let i=0;i<4;i++) {
+    const y = pad + i * usableH / 3;
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+  }
 
-    function subscribe(event) {
+  const points = values.map((v,i) => ({
+    x: 12 + i * (w-24) / 6,
+    y: pad + usableH - v/max * usableH
+  }));
 
-        event.preventDefault();
+  const gradient = ctx.createLinearGradient(0,0,0,h);
+  gradient.addColorStop(0,'rgba(85,230,208,.3)');
+  gradient.addColorStop(1,'rgba(85,230,208,0)');
 
-        const email = document.getElementById("email").value;
+  ctx.beginPath();
+  points.forEach((p,i) => i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+  ctx.lineTo(points[6].x,h);
+  ctx.lineTo(points[0].x,h);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
 
-        alert("Thank you! " + email +
-              " has been submitted in this demo.");
+  ctx.beginPath();
+  points.forEach((p,i) => i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle = '#55e6d0';
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
 
-        document.getElementById("email").value = "";
+  points.forEach((p,i) => {
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,4,0,Math.PI*2);
+    ctx.fillStyle = '#55e6d0';
+    ctx.fill();
+    ctx.fillStyle = '#7888a3';
+    ctx.textAlign = 'center';
+    ctx.fillText(labels[i],p.x,h-3);
+  });
+}
 
-    }
+window.addEventListener('load', drawChart);
+window.addEventListener('resize', drawChart);
 
-    // CALCULATE INITIAL EMI
-
-    calculateEMI();
-
+document.getElementById('transferModal').addEventListener('click', e => {
+  if(e.target.id === 'transferModal') closeTransfer();
+});
 </script>
-
 </body>
 </html>
-
